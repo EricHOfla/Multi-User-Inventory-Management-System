@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - IMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Inventory System — Login</h1>
+    </header>
+
+    <section class="card">
+      <form id="loginForm" autocomplete="off" novalidate>
+        <div class="form-row">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" name="username" type="text" required />
+        </div>
+
+        <div class="form-row">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" required />
+        </div>
+
+        <div class="form-row">
+          <button type="submit" id="loginBtn">Login</button>
+          <a class="link" href="register.html">Create an account</a>
+        </div>
+
+        <div id="loginMessage" class="message" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- <footer class="small">Admin example: username <strong>admin</strong> / password <strong>admin123</strong></footer> -->
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

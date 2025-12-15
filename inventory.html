@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Inventory - IMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <h2 id="welcomeUser">Inventory</h2>
+    <div class="controls">
+      <button id="themeToggle" title="Toggle theme">Toggle Theme</button>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="card">
+      <h3>Add / Edit Item</h3>
+      <form id="itemForm" autocomplete="off" novalidate>
+        <input type="hidden" id="itemId" value="" />
+
+        <div class="form-row">
+          <label for="itemName">Name</label>
+          <input id="itemName" name="name" type="text" required pattern="[A-Za-z\s]+" />
+        </div>
+
+        <div class="form-row">
+          <label for="itemQty">Quantity</label>
+          <input id="itemQty" name="quantity" type="number" min="0" step="1" required />
+        </div>
+
+        <div class="form-row">
+          <label for="itemPrice">Price</label>
+          <input id="itemPrice" name="price" type="number" min="0" step="0.01" required />
+        </div>
+
+        <div class="form-row">
+          <label for="itemStatus">Status</label>
+          <select id="itemStatus" name="status" required>
+            <option value="">-- Select --</option>
+            <option value="Available">Available</option>
+            <option value="Out of Stock">Out of Stock</option>
+            <option value="Pending">Pending</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <button type="submit" id="saveItemBtn">Save Item</button>
+          <button type="button" id="clearFormBtn">Clear</button>
+        </div>
+        <div id="itemMessage" class="message" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <input id="searchInput" placeholder="Search by name..." />
+        <select id="filterStatus">
+          <option value="">All statuses</option>
+          <option value="Available">Available</option>
+          <option value="Out of Stock">Out of Stock</option>
+          <option value="Pending">Pending</option>
+        </select>
+      </div>
+
+      <table id="itemsTable" class="table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- dynamic rows -->
+        </tbody>
+      </table>
+
+      <div id="noItems" class="small">No items yet.</div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

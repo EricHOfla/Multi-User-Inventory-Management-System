@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register - IMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Inventory System — Register</h1>
+    </header>
+
+    <section class="card">
+      <form id="registerForm" autocomplete="off" novalidate>
+        <div class="form-row">
+          <label for="regUsername">Username</label>
+          <input id="regUsername" name="username" type="text" required pattern="[A-Za-z0-9_]+" />
+        </div>
+
+        <div class="form-row">
+          <label for="regNames">Names</label>
+          <input id="regNames" name="names" type="text" required pattern="[A-Za-z\s]+" />
+        </div>
+
+        <div class="form-row">
+          <label for="regPhone">Phone number</label>
+          <input id="regPhone" name="phone" type="tel" required />
+        </div>
+
+        <div class="form-row">
+          <label for="regPassword">Password</label>
+          <input id="regPassword" name="password" type="password" required minlength="4" />
+        </div>
+
+        <div class="form-row">
+          <button type="submit" id="registerBtn">Register</button>
+          <a class="link" href="login.html">Already have an account? Login</a>
+        </div>
+
+        <div id="registerMessage" class="message" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- <footer class="small">Press <kbd>T</kbd> to toggle theme</footer> -->
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

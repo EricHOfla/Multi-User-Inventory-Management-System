@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard - IMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <h2>Admin Dashboard</h2>
+    <div class="controls">
+      <button id="themeToggleAdmin" title="Toggle theme">Toggle Theme</button>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <main class="container admin-grid">
+    <section class="card">
+      <h3>Manage Users</h3>
+
+      <form id="adminAddUserForm" autocomplete="off" novalidate>
+        <div class="form-row">
+          <label for="adminNewUsername">Username</label>
+          <input id="adminNewUsername" name="username" type="text" required />
+        </div>
+
+        <div class="form-row">
+          <label for="adminNewNames">Names</label>
+          <input id="adminNewNames" name="names" type="text" required />
+        </div>
+
+        <div class="form-row">
+          <label for="adminNewPhone">Phone</label>
+          <input id="adminNewPhone" name="phone" type="tel" required />
+        </div>
+
+        <div class="form-row">
+          <label for="adminNewPassword">Password</label>
+          <input id="adminNewPassword" name="password" type="password" required />
+        </div>
+
+        <div class="form-row">
+          <label for="adminNewRole">Role</label>
+          <select id="adminNewRole" name="role" required>
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <button type="submit">Add User</button>
+        </div>
+        <div id="adminUserMessage" class="message" aria-live="polite"></div>
+      </form>
+
+      <hr />
+
+      <div class="toolbar">
+        <input id="adminSearchUser" placeholder="Search users..." />
+      </div>
+
+      <table id="usersTable" class="table">
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Names</th>
+            <th>Phone</th>
+            <th>Role</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- dynamic user rows -->
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h3>All Inventory Items</h3>
+
+      <div class="toolbar">
+        <select id="adminFilterUser">
+          <option value="">All users</option>
+          <!-- populate with usernames -->
+        </select>
+
+        <select id="adminFilterStatus">
+          <option value="">All statuses</option>
+          <option value="Available">Available</option>
+          <option value="Out of Stock">Out of Stock</option>
+          <option value="Pending">Pending</option>
+        </select>
+
+        <input id="adminSearchItems" placeholder="Search items..." />
+      </div>
+
+      <table id="adminItemsTable" class="table">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Name</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- dynamic admin view rows -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js" ></script>
+</body>
+</html>
